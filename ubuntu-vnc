@@ -1,0 +1,14 @@
+FROM dorowu/ubuntu-desktop-lxde-vnc
+
+ENV USER=root
+ENV PASSWORD=root
+ENV VNC_PASSWORD=yourpassword
+
+# Railway assigns $PORT dynamically — forward it to the internal web port (80)
+# The base image's entrypoint handles startup; just expose the right port
+EXPOSE 8080
+
+# Override the internal nginx port to match Railway's $PORT
+CMD bash -c "\
+  sed -i \"s/listen 80/listen ${PORT:-8080}/g\" /etc/nginx/sites-enabled/default && \
+  /startup.sh"
